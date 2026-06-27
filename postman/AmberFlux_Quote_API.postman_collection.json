@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "AmberFlux Quote API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "List Quotes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/quotes?page=1&limit=20"
+      }
+    },
+    {
+      "name": "Search Quotes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/quotes?search=Acme"
+      }
+    },
+    {
+      "name": "Get Quote",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/quotes/Q1001"
+      }
+    },
+    {
+      "name": "Create Quote",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": \"Acme Builders\",\n  \"project\": \"Warehouse retrofit\",\n  \"estimated_value\": 125000\n}"
+        },
+        "url": "{{baseUrl}}/quotes"
+      }
+    },
+    {
+      "name": "Analyze Quote",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quotes/Q1001/analyze"
+      }
+    },
+    {
+      "name": "Update Quote Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Review\"\n}"
+        },
+        "url": "{{baseUrl}}/quotes/Q1001/status"
+      }
+    },
+    {
+      "name": "Invalid Create Quote",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"project\": \"Warehouse retrofit\",\n  \"estimated_value\": -10\n}"
+        },
+        "url": "{{baseUrl}}/quotes"
+      }
+    }
+  ]
+}

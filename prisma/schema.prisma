@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model QuoteRequest {
+  id             String          @id
+  customer       String
+  project        String
+  status         String          @default("New")
+  estimatedValue Float           @map("estimated_value")
+  createdDate    DateTime        @default(now()) @map("created_date")
+  analysis       AnalysisResult?
+
+  @@index([customer])
+  @@index([project])
+  @@index([status])
+  @@map("quote_requests")
+}
+
+model AnalysisResult {
+  quoteId      String       @id @map("quote_id")
+  risk         String
+  confidence   Int
+  missingItems String       @map("missing_items")
+  analyzedAt   DateTime     @default(now()) @map("analyzed_at")
+  quote        QuoteRequest @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+
+  @@map("analysis_results")
+}
